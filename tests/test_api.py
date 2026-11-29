@@ -1,7 +1,8 @@
 from fastapi.testclient import TestClient
+
 import api
-import privaia
 import auditoria
+import privaia
 
 app = api.app
 

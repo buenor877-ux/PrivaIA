@@ -1,5 +1,6 @@
-import auditoria
 import sqlite3
+
+import auditoria
 
 
 def test_mesmo_dado_gera_mesmo_hash(monkeypatch):
