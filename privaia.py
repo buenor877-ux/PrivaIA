@@ -1,6 +1,6 @@
-from detector import mascarar, restaurar, sobrou_etiqueta
 from auditoria import registrar
-from ia import perguntar_ia, MODELO
+from detector import mascarar, restaurar, sobrou_etiqueta
+from ia import MODELO, perguntar_ia
 
 
 def perguntar_com_privacidade(texto):

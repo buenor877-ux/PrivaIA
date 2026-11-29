@@ -2,7 +2,6 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-
 MODELO = "gemini-3.5-flash-lite"
 INSTRUCAO = (
     "O texto pode conter etiquetas como [CPF_1] e [EMAIL_1]. "

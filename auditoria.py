@@ -1,11 +1,11 @@
 # importe a caixa de ferramentas;
-import sqlite3
 import hashlib
 import hmac
 import os
+import sqlite3
 from datetime import datetime
-from dotenv import load_dotenv
 
+from dotenv import load_dotenv
 
 load_dotenv()
 CHAVE = os.getenv("CHAVE_AUDITORIA")

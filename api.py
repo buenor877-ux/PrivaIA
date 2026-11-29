@@ -1,8 +1,8 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+
 from detector import mascarar
 from privaia import perguntar_com_privacidade
-
 
 # cria a API (é ela que vai "escutar" os pedidos)
 app = FastAPI(title="PrivaIA")
