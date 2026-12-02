@@ -12,6 +12,12 @@ CHAVE = os.getenv("CHAVE_AUDITORIA")
 ARQUIVO = os.getenv("ARQUIVO_AUDITORIA", "auditoria.db")
 
 
+def conferir_chave():
+    """Para antes de chamar a IA se a CHAVE_AUDITORIA não estiver no .env."""
+    if not CHAVE:
+        raise RuntimeError("A CHAVE_AUDITORIA não está configurada no .env.")
+
+
 # crie uma função chamada gerar_hash(dado), dentro dela, use as peças 2, 3 e 4 na ordem certa e devolva o resultado com return.
 def gerar_hash(dado):
     """use as peças 2, 3 e 4."""
