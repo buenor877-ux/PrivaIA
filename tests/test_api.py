@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 import api
@@ -93,3 +94,19 @@ def test_perguntar_com_chave_errada_da_401(monkeypatch):
 
     assert resposta.status_code == 401
     assert resposta.json() == {"detail": "Chave API inválida"}
+
+
+def test_sem_chave_auditoria_nao_chama_a_ia(monkeypatch):
+    monkeypatch.setattr(auditoria, "CHAVE", None)
+    chamadas = []
+
+    def perguntar_ia_falsa(texto):
+        chamadas.append(texto)
+        return texto
+
+    monkeypatch.setattr(privaia, "perguntar_ia", perguntar_ia_falsa)
+
+    with pytest.raises(RuntimeError):
+        privaia.perguntar_com_privacidade("Meu CPF é 529.982.247-25")
+
+    assert chamadas == []

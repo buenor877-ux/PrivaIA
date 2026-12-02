@@ -1,9 +1,10 @@
-from auditoria import registrar
+from auditoria import conferir_chave, registrar
 from detector import mascarar, restaurar, sobrou_etiqueta
 from ia import MODELO, perguntar_ia
 
 
 def perguntar_com_privacidade(texto):
+    conferir_chave()
     mascarado, etiquetas = mascarar(texto)
     print("Enviado para a IA:", mascarado)
     resposta = perguntar_ia(mascarado)
