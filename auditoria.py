@@ -1,4 +1,3 @@
-# importe a caixa de ferramentas;
 import hashlib
 import hmac
 import os
@@ -18,16 +17,14 @@ def conferir_chave():
         raise RuntimeError("A CHAVE_AUDITORIA não está configurada no .env.")
 
 
-# crie uma função chamada gerar_hash(dado), dentro dela, use as peças 2, 3 e 4 na ordem certa e devolva o resultado com return.
 def gerar_hash(dado):
-    """use as peças 2, 3 e 4."""
+    """Gera a impressão digital do dado com HMAC-SHA256: não dá para voltar ao dado original."""
     if isinstance(dado, str):
         dado = dado.encode("utf-8")
     chave = CHAVE.encode("utf-8")
     return hmac.new(chave, dado, hashlib.sha256).hexdigest()
 
 
-# crie uma função criar_tabela() que abre o ARQUIVO, cria a tabela registros com as 6 colunas, salva e fecha.
 def criar_tabela():
     """Cria a tabela de auditoria e fecha a conexão."""
     conexao = sqlite3.connect(ARQUIVO)
@@ -44,7 +41,6 @@ def criar_tabela():
     conexao.close()
 
 
-# Crie a função registrar(tipo, dado, modelo, aviso) que:
 def registrar(tipo, dado, modelo, aviso):
     """Registra o hash do dado e os metadados da auditoria."""
     criar_tabela()
