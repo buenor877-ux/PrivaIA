@@ -38,23 +38,22 @@ def test_mascarar_sem_texto_da_erro():
 
 
 def test_perguntar_esconde_e_restaura(monkeypatch, tmp_path):
-    # 1. troque as chaves da auditoria e da API por chaves falsas
+    # chaves falsas, só durante o teste
     monkeypatch.setattr(auditoria, "CHAVE", "chave-falsa")
     monkeypatch.setattr(api, "CHAVE_API", "chave-teste")
 
-    # 2. troque o ARQUIVO da auditoria pelo banco temporário (igual ao Problema 3)
+    # a auditoria grava num banco temporário, apagado no fim do teste
     monkeypatch.setattr(auditoria, "ARQUIVO", tmp_path / "teste.db")
-    # 3. crie uma lista vazia chamada recebidos
     recebidos = []
 
-    # 4. crie a IA de mentira (uma função que recebe texto)
+    # IA de mentira: guarda o texto que recebeu e devolve o mesmo texto
     def perguntar_ia_falsa(texto):
         recebidos.append(texto)
         return texto
 
-    # 5. troque a perguntar_ia de verdade pela de mentira (no arquivo onde ela é USADA)
+    # a troca é feita no privaia.py, o arquivo onde a perguntar_ia é usada
     monkeypatch.setattr(privaia, "perguntar_ia", perguntar_ia_falsa)
-    # 6. faça o pedido POST para /perguntar com um texto que tenha o CPF 529.982.247-25
+    # CPF fictício, válido só no cálculo
     cpf = "529.982.247-25"
     resposta = cliente.post(
         "/perguntar",
@@ -62,15 +61,14 @@ def test_perguntar_esconde_e_restaura(monkeypatch, tmp_path):
         json={"texto": f"Meu CPF é {cpf}"},
     )
 
-    # 7. confira: o código da resposta é 200
     assert resposta.status_code == 200
 
     dados = resposta.json()
 
-    # 8. confira: o CPF NÃO está no que a IA recebeu (o primeiro item da lista)
+    # o CPF não chegou à IA...
     assert cpf not in recebidos[0]
 
-    # 9. confira: o CPF ESTÁ na resposta final
+    # ...mas voltou na resposta final
     assert cpf in dados["resposta"]
 
 
