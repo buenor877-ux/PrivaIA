@@ -37,8 +37,9 @@ def test_mascarar_sem_texto_da_erro():
 
 
 def test_perguntar_esconde_e_restaura(monkeypatch, tmp_path):
-    # 1. troque a CHAVE da auditoria por uma falsa          (igual ao Problema 3)
+    # 1. troque as chaves da auditoria e da API por chaves falsas
     monkeypatch.setattr(auditoria, "CHAVE", "chave-falsa")
+    monkeypatch.setattr(api, "CHAVE_API", "chave-teste")
 
     # 2. troque o ARQUIVO da auditoria pelo banco temporário (igual ao Problema 3)
     monkeypatch.setattr(auditoria, "ARQUIVO", tmp_path / "teste.db")
@@ -54,7 +55,11 @@ def test_perguntar_esconde_e_restaura(monkeypatch, tmp_path):
     monkeypatch.setattr(privaia, "perguntar_ia", perguntar_ia_falsa)
     # 6. faça o pedido POST para /perguntar com um texto que tenha o CPF 529.982.247-25
     cpf = "529.982.247-25"
-    resposta = cliente.post("/perguntar", json={"texto": f"Meu CPF é {cpf}"})
+    resposta = cliente.post(
+        "/perguntar",
+        headers={"X-API-Key": "chave-teste"},
+        json={"texto": f"Meu CPF é {cpf}"},
+    )
 
     # 7. confira: o código da resposta é 200
     assert resposta.status_code == 200
@@ -66,3 +71,25 @@ def test_perguntar_esconde_e_restaura(monkeypatch, tmp_path):
 
     # 9. confira: o CPF ESTÁ na resposta final
     assert cpf in dados["resposta"]
+
+
+def test_perguntar_sem_chave_da_401(monkeypatch):
+    monkeypatch.setattr(api, "CHAVE_API", "chave-teste")
+
+    resposta = cliente.post("/perguntar", json={"texto": "Qualquer coisa"})
+
+    assert resposta.status_code == 401
+    assert resposta.json() == {"detail": "Chave API inválida"}
+
+
+def test_perguntar_com_chave_errada_da_401(monkeypatch):
+    monkeypatch.setattr(api, "CHAVE_API", "chave-teste")
+
+    resposta = cliente.post(
+        "/perguntar",
+        headers={"X-API-Key": "chave-errada"},
+        json={"texto": "Qualquer coisa"},
+    )
+
+    assert resposta.status_code == 401
+    assert resposta.json() == {"detail": "Chave API inválida"}
