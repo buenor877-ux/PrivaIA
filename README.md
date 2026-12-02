@@ -60,6 +60,7 @@ Crie um arquivo `.env` na pasta do projeto:
 ```
 GEMINI_API_KEY=sua_chave_do_gemini
 CHAVE_AUDITORIA=uma_chave_secreta_qualquer
+CHAVE_API=uma_chave_para_a_api
 ```
 
 ### Com Docker
@@ -80,6 +81,12 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 fastapi dev api.py
+```
+### Chave da API
+A rota `/perguntar` só responde com a chave da API no cabeçalho `X-API-Key`. Sem a chave, ou com a chave errada, devolve o erro 401. As rotas `/` e `/mascarar` continuam abertas.
+
+```bash
+curl -X POST http://localhost:8000/perguntar -H "X-API-Key: sua_chave" -H "Content-Type: application/json" -d "{\"texto\": \"Meu CPF é 529.982.247-25\"}"
 ```
 
 ### Testes
