@@ -9,13 +9,18 @@ NOMES = {
     "EMAIL": "E-mail",
     "TELEFONE": "Telefone",
     "CARTAO": "Cartão",
+    "PIX": "Chave PIX",
+    "AGENCIA": "Agência",
+    "CONTA": "Conta",
+    "NOME": "Nome",
 }
 
 # Exemplo com dados fictícios (CPF, CNPJ e cartão de teste, válidos só no cálculo)
 EXEMPLO = (
     "Meu CPF é 111.444.777-35, meu e-mail é teste@exemplo.com e meu telefone "
     "é (11) 98765-4321. A empresa tem CNPJ 11.222.333/0001-81 e o cartão de "
-    "teste é 4111 1111 1111 1111."
+    "teste é 4111 1111 1111 1111. PIX REC MARIA S SOUZA, ag 1234 conta 56789-0, "
+    "chave PIX 3f2b8c1e-9a4d-4e7b-b2c6-1d5f8a9e0c47."
 )
 
 st.set_page_config(page_title="PrivaIA · Vitrine", page_icon=":material/shield_lock:")

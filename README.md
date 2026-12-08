@@ -43,6 +43,28 @@ Resposta final:   Recebido! Seu CPF é 111.444.777-35 e seu e-mail é teste@exem
 | Cartão | algoritmo de Luhn |
 | E-mail | formato |
 | Telefone | formato |
+| Chave PIX aleatória | formato |
+| Agência e conta | número depois das palavras "ag", "agência", "conta", "c/c" |
+| Nomes | o que vem depois de "PIX REC", "PAGTO", "Salário"...; com o spaCy, também no meio de frases |
+
+Limites: nomes escritos só em minúsculas não são reconhecidos, e a vitrine não usa o spaCy.
+
+## Como biblioteca
+
+O detector é instalável e não depende de mais nada:
+
+```bash
+pip install .            # só as regras
+pip install ".[nomes]"   # com o spaCy (o modelo pt_core_news_sm é instalado à parte)
+```
+
+```python
+from privaia_nucleo import Mascarador
+
+mascarador = Mascarador()
+protegidos = mascarador.mascarar_todos(["PIX REC MARIA S SOUZA", "Salário Ana Lima"])
+resposta = mascarador.restaurar("Recebido de [NOME_1].")
+```
 
 ## Tecnologias
 
@@ -101,7 +123,7 @@ Dentro do Compose, o fluxo chama a API por `http://api:8000`, o nome do serviço
 
 ## Próximos passos
 
-- Detectar nomes, endereços e dados bancários
+- Detectar endereços
 - Suportar outras IAs além do Gemini
 
 ## Privacidade
